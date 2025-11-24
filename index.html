@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio • Adriano Vitor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1012;
+      --panel:#1b1c1e;
+      --silver-100:#d7d7d7;
+      --silver-200:#bfbfbf;
+      --silver-300:#9f9f9f;
+      --accent:#c4c4c4;
+      --muted:#8a8a8a;
+      --glass: rgba(255,255,255,0.04);
+      --radius:30px;
+      --shadow: 0 90px 60px rgba(0,0,0,0.6);
+      --max-width:9000px;
+      color-scheme: dark;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#0b0b0b 60%);
+      color:var(--silver-100);
+      padding:36px 20px;
+      display:flex;justify-content:center;
+    }
+
+    .avatar-img{
+      width:120px;height:120px;border-radius:18px;
+      object-fit:cover;
+      box-shadow:0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    .site{
+      width:100%;
+      max-width:var(--max-width);
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      border-radius:10px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:18px;margin-bottom:22px;
+    }
+
+    .brand{display:flex;gap:14px;align-items:center}
+    .brand h1{margin:0;font-size:20px}
+    .brand p{margin:0;font-size:13px;color:var(--muted)}
+
+    .header-right{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:26px;
+      align-items:center;
+      margin-bottom:28px;
+    }
+
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      padding:20px;border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .intro h2{margin:0 0 8px 0;font-size:28px}
+    .intro p{margin:0;color:var(--muted)}
+
+    .cta{margin-top:16px;display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--silver-100);cursor:pointer;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--silver-300),var(--accent));color:#0b0b0b}
+
+    .profile{
+      display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:22px;
+    }
+
+    .projects{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:18px;margin-top:16px;
+    }
+
+    .project{
+      padding:16px;border-radius:12px;
+      background:linear-gradient(180deg,rgba(255,255,255,0.015),rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .project h3{margin:0 0 6px;font-size:16px}
+    .project p{margin:0;color:var(--muted);font-size:13px}
+
+    .tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .tag{
+      padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,0.03);
+      font-size:13px;color:var(--muted)
+    }
+
+    footer{
+      margin-top:26px;display:flex;justify-content:space-between;
+      color:var(--muted);font-size:13px
+    }
+
+    /* Botão minimalista de tema */
+    .theme-toggle{
+      width:40px;height:40px;border-radius:50%;
+      border:1px solid rgba(255,255,255,0.15);
+      background:var(--glass);
+      display:flex;align-items:center;justify-content:center;
+      font-size:18px;cursor:pointer;
+      transition:0.3s;
+    }
+    .theme-toggle:hover{
+      transform:scale(1.08);
+      background:rgba(255,255,255,0.08);
+    }
+
+    /* TEMA CLARO */
+    body.light-theme{
+      --bg:#f2f2f2;
+      --panel:#ffffff;
+      --silver-100:#222;
+      --silver-200:#444;
+      --silver-300:#666;
+      --accent:#aaa;
+      --muted:#666;
+      background:linear-gradient(180deg,#ffffff,#e6e6e6 60%);
+      color:#222;
+    }
+
+    body.light-theme .card,
+    body.light-theme .project{
+      background:rgba(0,0,0,0.03);
+      border-color:rgba(0,0,0,0.1);
+    }
+
+    body.light-theme .theme-toggle{
+      background:rgba(0,0,0,0.05);
+      border:1px solid rgba(0,0,0,0.15);
+      color:#111;
+    }
+
+    /* Skills grid fix */
+    @media (max-width:780px){
+      #skills{grid-template-columns:1fr !important}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site">
+
+    <header>
+      <div class="brand">
+        <img src="Capturar.PNG" class="avatar-img">
+        <div>
+          <h1>Adriano Vitor</h1>
+          <p>Tech Lead • Java • Azure • Angular</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <a href="portifolio_en.html" target="_self">
+          <img width="45" height="45" src="estados-unidos.png"/>
+        </a>
+
+        <button class="theme-toggle" id="themeBtn">🌙</button>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <div class="card intro">
+          <h2>Olá</h2>
+          <p>Meu nome é Adriano, e sou um entusiasta da tecnologia com uma sólida formação em Ciência da Computação. Atualmente, estou avançando em minha jornada acadêmica com uma pós-gradação em Gestão de Produtos, com o objetivo de aprimorar tanto minhas habilidades técnicas quanto de liderança.
+
+Minha trajetória profissional inclui experiência como Líder Técnico na MV, onde liderei equipes e conduzi revisões de código, contribuindo para o desenvolvimento de soluções inovadoras. Especializo-me em tecnologias como Java 11, Spring Boot, Microsserviços, Angular 15 e PL/SQL.
+
+Atualmente, estou empregado no Banco Bradesco, onde aplico meu conhecimento para impulsionar soluções tecnológicas avançadas.</p>
+
+          <div class="cta">
+            <a href="curriculo_ultramoderno_pt.pdf" download="curriculo_ultramoderno_pt">
+              <button class="btn primary">Baixar CV</button>
+            </a>
+          </div>
+
+          <div class="section-title" style="margin-top:18px">
+            <h3>Ultimas experiências</h3>
+            <span class="muted">3 recentes</span>
+          </div>
+
+          <div class="projects" id="projects">
+            <article class="project">
+              <h3>Banco Bradesco</h3>
+              <p>Atualmente atuo como Tech Leader na área de investimentos do Bradesco, um dos maiores bancos da América Latina. Lidero tecnicamente uma squad e contribuo ativamente na definição e validação da arquitetura de software, garantindo a qualidade, performance e escalabilidade das soluções.Sou especialista em Microsoft Azure, com 4 certificações oficiais, atuando na construção de soluções cloud-native, seguras e resilientes, alinhadas às boas práticas do mercado financeiro.</p>
+              <div class="tags">
+                <span class="tag">Java</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">Azure</span>
+                <span class="tag">Kafka</span>
+                <span class="tag">Angular</span>
+              </div>
+            </article>
+
+            <article class="project">
+              <h3>ClaraNet - Portugal</h3>
+              <p>Atuei como desenvolvedora backend em uma empresa portuguesa focada em soluções tecnológicas para o setor público de saúde. Fui responsável pelo desenvolvimento e sustentação de um sistema de gestão de medicamentos prescritos por médicos do governo de Portugal, integrando diferentes sistemas de saúde do país.</p>
+              <div class="tags">
+                <span class="tag">Java</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">Azure</span>
+                <span class="tag">Kafka</span>
+                <span class="tag">Angular</span>
+              </div>
+            </article>
+
+            <article class="project">
+              <h3>MV</h3>
+              <p>Atualmente atuo como Tech Leader na MV, a maior empresa de tecnologia em saúde digital do Brasil, liderando uma squad de 5 desenvolvedores em projetos estratégicos de modernização de sistemas críticos. Além da liderança técnica, continuo contribuindo ativamente no desenvolvimento de soluções robustas e escaláveis, alinhadas às necessidades do setor de saúde.Minhas responsabilidades incluem:</p>
+              <div class="tags">
+                <span class="tag">PL/SQL</span>
+                <span class="tag">Java</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">Angular</span>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <aside class="card profile">
+          <img src="Capturar.PNG" class="avatar-img">
+          <div class="meta">
+            <p>Certificações</p>
+          </div>
+
+          <div style="width:100%">
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+              <div class="tag">Azure Fundamentals</div>
+              <div class="tag">Azure Developer Associate</div>
+              <div class="tag">Azure Data Fundamentals</div>
+              <div class="tag">MongoDB's Document Model</div>
+              <div class="tag">MongoDB Schema Design</div>
+            </div>
+          </div>
+
+        </aside>
+      </section>
+
+      <!-- Skills + Contatos -->
+      <section id="skills" style="
+        margin-top:16px;
+        display:grid;
+        grid-template-columns:1fr minmax(280px,360px);
+        gap:18px;
+        align-items:start;
+      ">
+        <div class="card">
+          <div class="section-title"><h3>Skills & Ferramentas</h3></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+            <div class="tag">Java</div>
+            <div class="tag">Spring Boot</div>
+            <div class="tag">Angular</div>
+            <div class="tag">Azure</div>
+            <div class="tag">PL/SQL</div>
+            <div class="tag">Docker</div>
+            <div class="tag">Kafka</div>
+            <div class="tag">MongoDB</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Contatos Rápidos</h3>
+          <p style="color:var(--muted);margin-top:6px">
+            Email: adriano.vs72@gmail.com<br>
+            Local: Recife, Brasil
+          </p>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a href="https://www.linkedin.com/in/adriano-vitor-29b196141/">
+              <img width="30" src="linkedin.png">
+            </a>
+            <a href="https://github.com/adriano">
+              <img width="30" src="github (1).png">
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Adriano Vitor</div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const themeBtn = document.getElementById('themeBtn');
+
+    function updateIcon(){
+      themeBtn.textContent =
+        document.body.classList.contains('light-theme') ? '☀️' : '🌙';
+    }
+
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+
+      localStorage.setItem("theme",
+        document.body.classList.contains("light-theme") ? "light" : "dark"
+      );
+
+      updateIcon();
+    });
+
+    if (localStorage.getItem("theme") === "light") {
+      document.body.classList.add("light-theme");
+    }
+
+    updateIcon();
+  </script>
+
+</body>
+</html>
